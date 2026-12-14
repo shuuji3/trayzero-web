@@ -43,7 +43,7 @@ export const SideMenu = () => (
           Trayzero data
         </Typography>
         <Typography variant="caption" color="text.secondary">
-          read-only export
+          newest export
         </Typography>
       </Box>
     </Stack>

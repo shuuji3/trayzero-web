@@ -3,6 +3,7 @@ import AppBar from '@mui/material/AppBar'
 import IconButton from '@mui/material/IconButton'
 import Stack from '@mui/material/Stack'
 import MuiToolbar from '@mui/material/Toolbar'
+import Tooltip from '@mui/material/Tooltip'
 import Typography from '@mui/material/Typography'
 import { styled } from '@mui/material/styles'
 import { useNavigate } from '@tanstack/react-router'
@@ -43,13 +44,15 @@ export const AppNavbar = () => {
             Trayzero data
           </Typography>
         </Stack>
-        <IconButton
-          size="small"
-          aria-label="Search"
-          onClick={() => void navigate({ to: '/search', search: { q: '' } })}
-        >
-          <SearchRoundedIcon fontSize="small" />
-        </IconButton>
+        <Tooltip title="Search">
+          <IconButton
+            size="small"
+            aria-label="Search"
+            onClick={() => void navigate({ to: '/search', search: { q: '' } })}
+          >
+            <SearchRoundedIcon fontSize="small" />
+          </IconButton>
+        </Tooltip>
         <ColorModeIconDropdown />
       </Toolbar>
     </AppBar>

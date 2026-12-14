@@ -8,16 +8,15 @@ import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import { getRouteApi, useRouter } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
-import { ContextChip } from '../components/ContextChip'
+import { ContextLabel } from '../components/ContextLabel'
 import { PageHeader } from '../components/PageHeader'
+import { StatusLabel } from '../components/StatusLabel'
 import {
   energyLabels,
   formatDateTime,
   formatDue,
   formatEstimate,
   recurrenceLabel,
-  statusColors,
-  statusLabels,
 } from '../data/format'
 import { itemById, projectById } from '../data/selectors'
 
@@ -67,13 +66,7 @@ export const ItemDetailPage = () => {
       <PageHeader
         title={item.title}
         description={`Created ${formatDateTime(item.createdAt)} · updated ${formatDateTime(item.updatedAt)}`}
-        action={
-          <Chip
-            label={statusLabels[item.status]}
-            color={statusColors[item.status]}
-            variant="outlined"
-          />
-        }
+        action={<StatusLabel status={item.status} />}
       />
 
       <Card variant="outlined">
@@ -96,7 +89,7 @@ export const ItemDetailPage = () => {
             )}
             {item.contextId && (
               <DetailRow label="Context">
-                <ContextChip contextId={item.contextId} size="medium" />
+                <ContextLabel contextId={item.contextId} />
               </DetailRow>
             )}
             {item.dueAt && (

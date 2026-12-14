@@ -1,5 +1,4 @@
 import SearchRoundedIcon from '@mui/icons-material/SearchRounded'
-import IconButton from '@mui/material/IconButton'
 import InputAdornment from '@mui/material/InputAdornment'
 import TextField from '@mui/material/TextField'
 import { useNavigate } from '@tanstack/react-router'
@@ -32,13 +31,6 @@ export const SearchField = () => {
             startAdornment: (
               <InputAdornment position="start">
                 <SearchRoundedIcon fontSize="small" />
-              </InputAdornment>
-            ),
-            endAdornment: (
-              <InputAdornment position="end">
-                <IconButton type="submit" size="small" aria-label="Search">
-                  <SearchRoundedIcon fontSize="small" />
-                </IconButton>
               </InputAdornment>
             ),
           },

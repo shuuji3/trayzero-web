@@ -1,13 +1,14 @@
+import PlaceRoundedIcon from '@mui/icons-material/PlaceRounded'
 import BusinessCenterRoundedIcon from '@mui/icons-material/BusinessCenterRounded'
 import ComputerRoundedIcon from '@mui/icons-material/ComputerRounded'
 import HomeRoundedIcon from '@mui/icons-material/HomeRounded'
 import HourglassTopRoundedIcon from '@mui/icons-material/HourglassTopRounded'
 import LocalOfferRoundedIcon from '@mui/icons-material/LocalOfferRounded'
 import PhoneRoundedIcon from '@mui/icons-material/PhoneRounded'
-import PlaceRoundedIcon from '@mui/icons-material/PlaceRounded'
 import PublicRoundedIcon from '@mui/icons-material/PublicRounded'
 import ShoppingBagRoundedIcon from '@mui/icons-material/ShoppingBagRounded'
-import Chip from '@mui/material/Chip'
+import Stack from '@mui/material/Stack'
+import Typography from '@mui/material/Typography'
 import { contextHex } from '../data/format'
 import { contextById } from '../data/selectors'
 
@@ -23,33 +24,31 @@ const icons = {
   public: PublicRoundedIcon,
 } as const
 
-interface ContextChipProps {
+interface ContextLabelProps {
   contextId: string | null
-  size?: 'small' | 'medium'
 }
 
-/** Read-only chip showing the item's context and its Trayzero color. */
-export const ContextChip = ({ contextId, size = 'small' }: ContextChipProps) => {
+/** Context shown as a muted inline label with its Trayzero color and icon. */
+export const ContextLabel = ({ contextId }: ContextLabelProps) => {
   if (!contextId) {
     return null
   }
   const context = contextById.get(contextId)
   if (!context) {
-    return <Chip size={size} variant="outlined" label="Unknown context" />
+    return (
+      <Typography variant="caption" color="text.secondary">
+        Unknown context
+      </Typography>
+    )
   }
   const Icon = icons[context.icon as keyof typeof icons] ?? PlaceRoundedIcon
-  const color = contextHex(context.color)
 
   return (
-    <Chip
-      size={size}
-      variant="outlined"
-      icon={<Icon />}
-      label={context.name}
-      sx={{
-        borderColor: `${color}66`,
-        '& .MuiChip-icon': { color },
-      }}
-    />
+    <Stack component="span" direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
+      <Icon aria-hidden sx={{ fontSize: 14, color: contextHex(context.color) }} />
+      <Typography variant="caption" color="text.secondary">
+        {context.name}
+      </Typography>
+    </Stack>
   )
 }

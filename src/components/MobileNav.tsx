@@ -24,7 +24,6 @@ export const MobileNav = () => {
 
   return (
     <Paper
-      elevation={8}
       sx={{
         display: { xs: 'block', md: 'none' },
         position: 'fixed',

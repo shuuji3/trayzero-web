@@ -1,5 +1,8 @@
-import Stack from '@mui/material/Stack'
+import Card from '@mui/material/Card'
+import Divider from '@mui/material/Divider'
+import List from '@mui/material/List'
 import Typography from '@mui/material/Typography'
+import { Fragment } from 'react'
 import type { Item } from '../data/types'
 import { ItemCard } from './ItemCard'
 
@@ -11,7 +14,7 @@ interface ItemListProps {
   showCompleted?: boolean
 }
 
-/** Read-only item list with an empty state. */
+/** Card of divided list rows with an empty state. */
 export const ItemList = ({
   items,
   emptyLabel,
@@ -28,16 +31,20 @@ export const ItemList = ({
   }
 
   return (
-    <Stack spacing={1}>
-      {items.map((item) => (
-        <ItemCard
-          key={item.id}
-          item={item}
-          showStatus={showStatus}
-          showProject={showProject}
-          showCompleted={showCompleted}
-        />
-      ))}
-    </Stack>
+    <Card variant="outlined" sx={{ p: 0, overflow: 'hidden' }}>
+      <List disablePadding>
+        {items.map((item, index) => (
+          <Fragment key={item.id}>
+            {index > 0 && <Divider component="li" />}
+            <ItemCard
+              item={item}
+              showStatus={showStatus}
+              showProject={showProject}
+              showCompleted={showCompleted}
+            />
+          </Fragment>
+        ))}
+      </List>
+    </Card>
   )
 }

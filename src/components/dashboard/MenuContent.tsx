@@ -5,13 +5,13 @@ import HomeRoundedIcon from '@mui/icons-material/HomeRounded'
 import InboxRoundedIcon from '@mui/icons-material/InboxRounded'
 import SearchRoundedIcon from '@mui/icons-material/SearchRounded'
 import TaskAltRoundedIcon from '@mui/icons-material/TaskAltRounded'
-import Chip from '@mui/material/Chip'
 import List from '@mui/material/List'
 import ListItem from '@mui/material/ListItem'
 import ListItemButton from '@mui/material/ListItemButton'
 import ListItemIcon from '@mui/material/ListItemIcon'
 import ListItemText from '@mui/material/ListItemText'
 import Stack from '@mui/material/Stack'
+import Typography from '@mui/material/Typography'
 import { Link, useRouterState } from '@tanstack/react-router'
 import { counts, scheduledItems } from '../../data/selectors'
 
@@ -41,7 +41,11 @@ export const MenuContent = () => {
                 <item.icon />
               </ListItemIcon>
               <ListItemText primary={item.text} />
-              {'count' in item && <Chip size="small" label={item.count} variant="outlined" />}
+              {'count' in item && (
+                <Typography variant="caption" color="text.secondary">
+                  {item.count}
+                </Typography>
+              )}
             </ListItemButton>
           </ListItem>
         ))}

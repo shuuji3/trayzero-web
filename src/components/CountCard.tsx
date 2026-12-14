@@ -1,3 +1,4 @@
+import Box from '@mui/material/Box'
 import Card from '@mui/material/Card'
 import CardActionArea from '@mui/material/CardActionArea'
 import CardContent from '@mui/material/CardContent'
@@ -25,17 +26,30 @@ const colorSx = {
   default: 'text.secondary',
 } as const
 
-/** Single number card, optionally linking to the matching list. */
+/** Template-style stat card, optionally linking to the matching list. */
 export const CountCard = ({ label, value, icon: Icon, color = 'primary', to }: CountCardProps) => {
   const content = (
     <CardContent sx={{ height: '100%' }}>
-      <Stack spacing={1}>
-        <Icon sx={{ color: colorSx[color], fontSize: 22 }} />
+      <Stack sx={{ height: '100%', justifyContent: 'space-between', gap: 2 }}>
+        <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'center' }}>
+          <Typography component="h2" variant="subtitle2" color="text.secondary">
+            {label}
+          </Typography>
+          <Box
+            sx={{
+              width: 32,
+              height: 32,
+              borderRadius: '50%',
+              display: 'grid',
+              placeItems: 'center',
+              bgcolor: 'action.hover',
+            }}
+          >
+            <Icon sx={{ fontSize: 18, color: colorSx[color] }} />
+          </Box>
+        </Stack>
         <Typography variant="h4" component="p">
           {value}
-        </Typography>
-        <Typography variant="body2" color="text.secondary">
-          {label}
         </Typography>
       </Stack>
     </CardContent>

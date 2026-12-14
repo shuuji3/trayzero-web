@@ -1,4 +1,3 @@
-import Chip from '@mui/material/Chip'
 import Stack from '@mui/material/Stack'
 import { ColorModeIconDropdown } from './ColorModeIconDropdown'
 import { SearchField } from '../SearchField'
@@ -17,7 +16,6 @@ export const Header = () => (
       gap: 1,
     }}
   >
-    <Chip size="small" label="Read-only" color="success" variant="outlined" />
     <SearchField />
     <ColorModeIconDropdown />
   </Stack>

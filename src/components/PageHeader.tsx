@@ -16,7 +16,7 @@ export const PageHeader = ({ title, description, action }: PageHeaderProps) => (
     sx={{ alignItems: { xs: 'flex-start', sm: 'flex-end' }, justifyContent: 'space-between' }}
   >
     <Stack spacing={0.5}>
-      <Typography component="h1" variant="h4">
+      <Typography component="h1" variant="h5" sx={{ fontWeight: 600 }}>
         {title}
       </Typography>
       {description && (
