@@ -1,3 +1,6 @@
+# local export data (symlink to the Trayzero export directory)
+/data
+
 # Logs
 logs
 *.log

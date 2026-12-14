@@ -6,6 +6,7 @@ services:
       - '4013:5173'
     volumes:
       - .:/app
+      - ./data:/app/data:ro
       - node_modules:/app/node_modules
 volumes:
   node_modules:
