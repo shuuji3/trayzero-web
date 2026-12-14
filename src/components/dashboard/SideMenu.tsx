@@ -1,14 +1,14 @@
-import Avatar from '@mui/material/Avatar'
 import Box from '@mui/material/Box'
 import Divider from '@mui/material/Divider'
 import MuiDrawer, { drawerClasses } from '@mui/material/Drawer'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import { styled } from '@mui/material/styles'
-import { CardAlert } from './CardAlert'
+import { counts } from '../../data/selectors'
+import { formatDateTime } from '../../data/format'
+import { data } from '../../data/trayzeroData'
+import { Logo } from './Logo'
 import { MenuContent } from './MenuContent'
-import { OptionsMenu } from './OptionsMenu'
-import { SelectContent } from './SelectContent'
 
 const drawerWidth = 240
 
@@ -36,45 +36,28 @@ export const SideMenu = () => (
       },
     }}
   >
-    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, p: 1.5 }}>
-      <Box sx={{ overflow: 'hidden' }}>
-        <SelectContent />
+    <Stack direction="row" spacing={1} sx={{ alignItems: 'center', p: 2 }}>
+      <Logo />
+      <Box sx={{ minWidth: 0 }}>
+        <Typography variant="subtitle1" sx={{ fontWeight: 600, lineHeight: 1.2 }}>
+          Trayzero data
+        </Typography>
+        <Typography variant="caption" color="text.secondary">
+          read-only export
+        </Typography>
       </Box>
-    </Box>
+    </Stack>
     <Divider />
-    <Box
-      sx={{
-        overflow: 'auto',
-        height: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-      }}
-    >
+    <Box sx={{ flexGrow: 1, overflow: 'auto' }}>
       <MenuContent />
-      <CardAlert />
     </Box>
-    <Stack
-      direction="row"
-      sx={{
-        p: 2,
-        gap: 1,
-        alignItems: 'center',
-        borderTop: '1px solid',
-        borderColor: 'divider',
-      }}
-    >
-      <Avatar sizes="small" alt="trayzero" sx={{ width: 36, height: 36, fontSize: 14 }}>
-        TZ
-      </Avatar>
-      <Box sx={{ mr: 'auto', minWidth: 0 }}>
-        <Typography variant="body2" sx={{ fontWeight: 500, lineHeight: '16px' }}>
-          trayzero
-        </Typography>
-        <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-          local workspace
-        </Typography>
-      </Box>
-      <OptionsMenu />
+    <Stack spacing={0.25} sx={{ p: 2, borderTop: '1px solid', borderColor: 'divider' }}>
+      <Typography variant="caption" color="text.secondary">
+        Exported {formatDateTime(data.exportedAt)}
+      </Typography>
+      <Typography variant="caption" color="text.secondary">
+        v{data.version} · {counts.total} items · {counts.projects} projects
+      </Typography>
     </Stack>
   </Drawer>
 )

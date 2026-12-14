@@ -1,32 +1,35 @@
-# React + TypeScript + Vite
+# trayzero-web
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Read-only web viewer for the newest Trayzero data export. Built with React, TypeScript, Vite+, TanStack Router, and Material UI.
 
-Currently, two official plugins are available:
+## Data
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+The `trayzeroData` plugin in `vite.config.ts` exposes `virtual:trayzero-data`:
 
-## React Compiler
+- scans `data/*.json` and picks the file with the newest timestamp in its name,
+- embeds that json into the bundle at dev-server start and at build time,
+- watches `data/` during development and reloads the page when a newer export lands.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Nothing is copied or written to `data/`, and the app never edits item, project, or context records. The export that is loaded is shown on the overview and in the sidebar footer.
 
-## Expanding the Oxlint configuration
+## Routes
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+| Route            | View                                                 |
+| ---------------- | ---------------------------------------------------- |
+| `/`              | overview, data source, due soon, recently completed  |
+| `/inbox`         | captured items                                       |
+| `/next`          | next actions grouped by context                      |
+| `/projects`      | project list; `/projects/$projectId` for one project |
+| `/calendar`      | dated items grouped by day                           |
+| `/done`          | completed items, newest first                        |
+| `/items/$itemId` | every field stored for an item                       |
+| `/search?q=`     | search across titles, notes, projects, and contexts  |
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Scripts
+
+```sh
+pnpm dev      # dev server with data watching
+pnpm build    # type-check, then build
+pnpm preview  # serve the built app
+pnpm lint     # oxlint via vite-plus
 ```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.

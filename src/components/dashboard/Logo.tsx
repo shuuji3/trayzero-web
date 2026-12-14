@@ -1,7 +1,7 @@
-import DashboardRoundedIcon from '@mui/icons-material/DashboardRounded'
+import InboxRoundedIcon from '@mui/icons-material/InboxRounded'
 import Box from '@mui/material/Box'
 
-/** Gradient app mark from the Material UI dashboard template's `CustomIcon`. */
+/** App mark used in the sidebar and mobile bar. */
 export const Logo = () => (
   <Box
     sx={{
@@ -18,8 +18,9 @@ export const Logo = () => (
       border: '1px solid',
       borderColor: 'hsl(210, 100%, 55%)',
       boxShadow: 'inset 0 2px 5px rgba(255, 255, 255, 0.3)',
+      flexShrink: 0,
     }}
   >
-    <DashboardRoundedIcon color="inherit" sx={{ fontSize: '1rem' }} />
+    <InboxRoundedIcon color="inherit" sx={{ fontSize: '1rem' }} />
   </Box>
 )

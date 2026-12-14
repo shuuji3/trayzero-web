@@ -1,31 +1,24 @@
-import NotificationsRoundedIcon from '@mui/icons-material/NotificationsRounded'
+import Chip from '@mui/material/Chip'
 import Stack from '@mui/material/Stack'
 import { ColorModeIconDropdown } from './ColorModeIconDropdown'
-import { MenuButton } from './MenuButton'
-import { NavbarBreadcrumbs } from './NavbarBreadcrumbs'
-import { Search } from './Search'
+import { SearchField } from '../SearchField'
 
-/** Header row of the main content area (desktop and up). */
+/** Desktop top row: search, read-only marker, and theme toggle. */
 export const Header = () => (
   <Stack
     direction="row"
     sx={{
       display: { xs: 'none', md: 'flex' },
       width: '100%',
-      alignItems: { xs: 'flex-start', md: 'center' },
-      justifyContent: 'space-between',
-      maxWidth: { sm: '100%', md: '1700px' },
+      alignItems: 'center',
+      justifyContent: 'flex-end',
+      maxWidth: { sm: '100%', md: '1200px' },
       pt: 1.5,
+      gap: 1,
     }}
-    spacing={2}
   >
-    <NavbarBreadcrumbs />
-    <Stack direction="row" sx={{ gap: 1 }}>
-      <Search />
-      <MenuButton showBadge aria-label="Open notifications">
-        <NotificationsRoundedIcon />
-      </MenuButton>
-      <ColorModeIconDropdown />
-    </Stack>
+    <Chip size="small" label="Read-only" color="success" variant="outlined" />
+    <SearchField />
+    <ColorModeIconDropdown />
   </Stack>
 )

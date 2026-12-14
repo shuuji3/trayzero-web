@@ -1,6 +1,76 @@
+import { existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs'
+import { join } from 'node:path'
 import { tanstackRouter } from '@tanstack/router-plugin/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig, lazyPlugins } from 'vite-plus'
+import type { Plugin } from 'vite-plus'
+
+const VIRTUAL_ID = 'virtual:trayzero-data'
+const RESOLVED_ID = `\0${VIRTUAL_ID}`
+
+// backup exports are named `...-<timestamp>Z-<hash>.json`; the timestamp is the only ordering key
+const timestampOf = (fileName: string) => fileName.match(/-(\d{8}T\d+Z)-/)?.[1] ?? ''
+
+const pickLatestDataFile = (directory: string) => {
+  const names = readdirSync(directory).filter((name) => name.endsWith('.json'))
+  if (names.length === 0) {
+    throw new Error(`no json export found in ${directory}`)
+  }
+  return names.toSorted((a, b) => timestampOf(b).localeCompare(timestampOf(a)))[0]
+}
+
+/**
+ * exposes the newest json export in `data/` as `virtual:trayzero-data`
+ * and reloads the page when a newer export lands while the dev server runs.
+ */
+const trayzeroData = (): Plugin => {
+  let dataDirectory = ''
+
+  return {
+    name: 'trayzero-data',
+    configResolved(config) {
+      const path = join(config.root, 'data')
+      if (!existsSync(path)) {
+        throw new Error(`data directory not found at ${path}`)
+      }
+      dataDirectory = realpathSync(path)
+    },
+    resolveId(id) {
+      if (id === VIRTUAL_ID) {
+        return RESOLVED_ID
+      }
+    },
+    load(id) {
+      if (id !== RESOLVED_ID) {
+        return
+      }
+      const fileName = pickLatestDataFile(dataDirectory)
+      const filePath = join(dataDirectory, fileName)
+      const raw = readFileSync(filePath, 'utf8')
+      JSON.parse(raw)
+      this.addWatchFile(filePath)
+      return `export const dataFileName = ${JSON.stringify(fileName)}\nexport default ${raw}`
+    },
+    configureServer(server) {
+      const isDataFile = (path: string) => path.startsWith(dataDirectory) && path.endsWith('.json')
+      const reload = (path: string) => {
+        if (!isDataFile(path)) {
+          return
+        }
+        const module = server.moduleGraph.getModuleById(RESOLVED_ID)
+        if (module) {
+          server.moduleGraph.invalidateModule(module)
+        }
+        server.ws.send({ type: 'full-reload' })
+      }
+
+      server.watcher.add(dataDirectory)
+      server.watcher.on('add', reload)
+      server.watcher.on('change', reload)
+      server.watcher.on('unlink', reload)
+    },
+  }
+}
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -33,6 +103,7 @@ export default defineConfig({
     ],
   },
   plugins: lazyPlugins(() => [
+    trayzeroData(),
     tanstackRouter({ target: 'react', autoCodeSplitting: true }),
     react(),
   ]),
