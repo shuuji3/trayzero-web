@@ -1,6 +1,7 @@
 services:
   app:
     build: .
+    restart: unless-stopped
     working_dir: /app
     ports:
       - '4013:5173'
