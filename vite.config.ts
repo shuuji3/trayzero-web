@@ -107,4 +107,8 @@ export default defineConfig({
     tanstackRouter({ target: 'react', autoCodeSplitting: true }),
     react(),
   ]),
+  // the site is served through the cloudflare tunnel at this hostname
+  server: {
+    allowedHosts: ['trayzero.shuuji3.xyz'],
+  },
 })
