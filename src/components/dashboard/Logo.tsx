@@ -1,26 +1,12 @@
-import InboxRoundedIcon from '@mui/icons-material/InboxRounded'
 import Box from '@mui/material/Box'
 
-/** App mark used in the sidebar and mobile bar. */
+/** App mark: the Noto 2D inbox tray used for the icon and favicon. */
 export const Logo = () => (
   <Box
-    sx={{
-      width: '1.5rem',
-      height: '1.5rem',
-      bgcolor: 'black',
-      borderRadius: '999px',
-      display: 'flex',
-      justifyContent: 'center',
-      alignItems: 'center',
-      alignSelf: 'center',
-      backgroundImage: 'linear-gradient(135deg, hsl(210, 98%, 60%) 0%, hsl(210, 100%, 35%) 100%)',
-      color: 'hsla(210, 100%, 95%, 0.9)',
-      border: '1px solid',
-      borderColor: 'hsl(210, 100%, 55%)',
-      boxShadow: 'inset 0 2px 5px rgba(255, 255, 255, 0.3)',
-      flexShrink: 0,
-    }}
-  >
-    <InboxRoundedIcon color="inherit" sx={{ fontSize: '1rem' }} />
-  </Box>
+    component="img"
+    src="/app-icon.svg"
+    alt=""
+    aria-hidden
+    sx={{ width: 24, height: 24, flexShrink: 0 }}
+  />
 )
