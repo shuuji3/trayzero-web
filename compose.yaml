@@ -8,6 +8,4 @@ services:
     volumes:
       - .:/app
       - ./data:/app/data:ro
-      - node_modules:/app/node_modules
-volumes:
-  node_modules:
+      - ./node_modules:/app/node_modules
