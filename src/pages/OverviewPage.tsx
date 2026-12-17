@@ -22,7 +22,7 @@ import {
   recentDoneItems,
   scheduledItems,
 } from '../data/selectors'
-import { data } from '../data/trayzeroData'
+import { data, hasExport } from '../data/trayzeroData'
 
 const Section = ({ title, children }: { title: string; children: ReactNode }) => (
   <Stack spacing={1.5}>
@@ -35,7 +35,10 @@ const Section = ({ title, children }: { title: string; children: ReactNode }) =>
 
 export const OverviewPage = () => (
   <Stack spacing={2.5}>
-    <PageHeader title="Overview" description={`Exported ${formatDateTime(data.exportedAt)}`} />
+    <PageHeader
+      title="Overview"
+      description={hasExport ? `Exported ${formatDateTime(data.exportedAt)}` : 'No export loaded'}
+    />
 
     <Grid container spacing={2} columns={12}>
       <Grid size={{ xs: 6, md: 3 }}>

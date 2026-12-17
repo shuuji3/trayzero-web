@@ -6,7 +6,7 @@ import Typography from '@mui/material/Typography'
 import { styled } from '@mui/material/styles'
 import { counts } from '../../data/selectors'
 import { formatDateTime } from '../../data/format'
-import { data } from '../../data/trayzeroData'
+import { data, hasExport } from '../../data/trayzeroData'
 import { Logo } from './Logo'
 import { MenuContent } from './MenuContent'
 
@@ -52,12 +52,20 @@ export const SideMenu = () => (
       <MenuContent />
     </Box>
     <Stack spacing={0.25} sx={{ p: 2, borderTop: '1px solid', borderColor: 'divider' }}>
-      <Typography variant="caption" color="text.secondary">
-        Exported {formatDateTime(data.exportedAt)}
-      </Typography>
-      <Typography variant="caption" color="text.secondary">
-        v{data.version} · {counts.total} items · {counts.projects} projects
-      </Typography>
+      {hasExport ? (
+        <>
+          <Typography variant="caption" color="text.secondary">
+            Exported {formatDateTime(data.exportedAt)}
+          </Typography>
+          <Typography variant="caption" color="text.secondary">
+            v{data.version} · {counts.total} items · {counts.projects} projects
+          </Typography>
+        </>
+      ) : (
+        <Typography variant="caption" color="text.secondary">
+          No export loaded
+        </Typography>
+      )}
     </Stack>
   </Drawer>
 )
