@@ -3,6 +3,7 @@ import { ThemeProvider } from '@mui/material/styles'
 import { RouterProvider, createRouter } from '@tanstack/react-router'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { DataProvider } from './data/DataProvider'
 import { routeTree } from './routeTree.gen'
 import { theme } from './theme'
 import './index.css'
@@ -21,7 +22,9 @@ createRoot(rootElement).render(
   <StrictMode>
     <ThemeProvider theme={theme}>
       <CssBaseline enableColorScheme />
-      <RouterProvider router={router} />
+      <DataProvider>
+        <RouterProvider router={router} />
+      </DataProvider>
     </ThemeProvider>
   </StrictMode>,
 )

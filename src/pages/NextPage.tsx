@@ -4,9 +4,10 @@ import Typography from '@mui/material/Typography'
 import { useState } from 'react'
 import { ItemList } from '../components/ItemList'
 import { PageHeader } from '../components/PageHeader'
-import { nextActionGroups, nextActionItems, ungroupedNextActions } from '../data/selectors'
+import { useSelectors } from '../data/store'
 
 export const NextPage = () => {
+  const { nextActionGroups, nextActionItems, ungroupedNextActions } = useSelectors()
   const [contextFilter, setContextFilter] = useState('all')
   const groups =
     contextFilter === 'all'

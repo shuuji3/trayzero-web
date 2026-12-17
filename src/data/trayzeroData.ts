@@ -1,32 +1,11 @@
 import rawData, { dataFileName, hasExport } from 'virtual:trayzero-data'
-import type { TrayzeroData } from './types'
+import { parseExport } from './parse'
 
-const requiredCollections = [
-  'contexts',
-  'areas',
-  'projects',
-  'projectSections',
-  'referenceSections',
-  'tags',
-  'items',
-  'attachments',
-  'reviews',
-] as const
+/** The export embedded from `data/` at build time; an empty export when the build found none. */
+export const bundledData = parseExport(rawData)
 
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === 'object' && value !== null
+/** File name of the bundled export, or `null` when the build found none. */
+export const bundledFileName = dataFileName
 
-/** The newest Trayzero export, read-only. */
-export const data: TrayzeroData = (() => {
-  if (!isRecord(rawData) || typeof rawData.version !== 'number') {
-    throw new Error('trayzero data export is missing a version')
-  }
-  for (const key of requiredCollections) {
-    if (!Array.isArray(rawData[key])) {
-      throw new Error(`trayzero data export is missing the ${key} collection`)
-    }
-  }
-  return rawData as unknown as TrayzeroData
-})()
-
-export { dataFileName, hasExport }
+/** Whether the build embedded a real export from `data/`. */
+export const bundledHasExport = hasExport

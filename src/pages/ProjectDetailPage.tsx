@@ -9,12 +9,13 @@ import { getRouteApi, useRouter } from '@tanstack/react-router'
 import { ItemList } from '../components/ItemList'
 import { PageHeader } from '../components/PageHeader'
 import { formatDate } from '../data/format'
-import { projectById, projectItems } from '../data/selectors'
+import { useSelectors } from '../data/store'
 
 const routeApi = getRouteApi('/projects/$projectId')
 
 export const ProjectDetailPage = () => {
   const router = useRouter()
+  const { projectById, projectItems } = useSelectors()
   const { projectId } = routeApi.useParams()
   const project = projectById.get(projectId)
 

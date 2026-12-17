@@ -10,7 +10,7 @@ import Tooltip from '@mui/material/Tooltip'
 import Typography from '@mui/material/Typography'
 import { useNavigate } from '@tanstack/react-router'
 import { PageHeader } from '../components/PageHeader'
-import { projectSummaries } from '../data/selectors'
+import { useSelectors } from '../data/store'
 
 const outcomeSx = {
   display: '-webkit-box',
@@ -22,6 +22,7 @@ const outcomeSx = {
 
 export const ProjectsPage = () => {
   const navigate = useNavigate()
+  const { projectSummaries } = useSelectors()
 
   return (
     <Stack spacing={2}>

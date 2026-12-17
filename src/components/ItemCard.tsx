@@ -6,7 +6,7 @@ import Typography from '@mui/material/Typography'
 import { useNavigate } from '@tanstack/react-router'
 import { formatDue, isOverdue, isToday } from '../data/format'
 import type { Item } from '../data/types'
-import { projectById } from '../data/selectors'
+import { useSelectors } from '../data/store'
 import { ContextLabel } from './ContextLabel'
 import { StatusLabel } from './StatusLabel'
 
@@ -33,6 +33,7 @@ export const ItemCard = ({
   showCompleted = false,
 }: ItemCardProps) => {
   const navigate = useNavigate()
+  const { projectById } = useSelectors()
   const project = item.projectId ? projectById.get(item.projectId) : undefined
   const done = item.status === 'done'
   const dueColor = isOverdue(item.dueAt)

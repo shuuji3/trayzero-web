@@ -18,7 +18,7 @@ import {
   formatEstimate,
   recurrenceLabel,
 } from '../data/format'
-import { itemById, projectById } from '../data/selectors'
+import { useSelectors } from '../data/store'
 
 const DetailRow = ({ label, children }: { label: string; children: ReactNode }) => (
   <Stack direction={{ xs: 'column', sm: 'row' }} spacing={{ xs: 0.25, sm: 2 }} sx={{ py: 1 }}>
@@ -35,6 +35,7 @@ const routeApi = getRouteApi('/items/$itemId')
 
 export const ItemDetailPage = () => {
   const router = useRouter()
+  const { itemById, projectById } = useSelectors()
   const { itemId } = routeApi.useParams()
   const item = itemById.get(itemId)
   if (!item) {

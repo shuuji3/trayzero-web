@@ -6,12 +6,13 @@ import Typography from '@mui/material/Typography'
 import { getRouteApi, useNavigate } from '@tanstack/react-router'
 import { ItemList } from '../components/ItemList'
 import { PageHeader } from '../components/PageHeader'
-import { searchItems } from '../data/selectors'
+import { useSelectors } from '../data/store'
 
 const routeApi = getRouteApi('/search')
 
 export const SearchPage = () => {
   const navigate = useNavigate()
+  const { searchItems } = useSelectors()
   const { q: query } = routeApi.useSearch()
   const results = searchItems(query)
 

@@ -10,7 +10,7 @@ import ShoppingBagRoundedIcon from '@mui/icons-material/ShoppingBagRounded'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import { contextHex } from '../data/format'
-import { contextById } from '../data/selectors'
+import { useSelectors } from '../data/store'
 
 const icons = {
   computer: ComputerRoundedIcon,
@@ -30,6 +30,8 @@ interface ContextLabelProps {
 
 /** Context shown as a muted inline label with its Trayzero color and icon. */
 export const ContextLabel = ({ contextId }: ContextLabelProps) => {
+  const { contextById } = useSelectors()
+
   if (!contextId) {
     return null
   }

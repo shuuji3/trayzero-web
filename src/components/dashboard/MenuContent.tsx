@@ -13,21 +13,22 @@ import ListItemText from '@mui/material/ListItemText'
 import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import { Link, useRouterState } from '@tanstack/react-router'
-import { counts, scheduledItems } from '../../data/selectors'
-
-const mainListItems = [
-  { text: 'Overview', to: '/', icon: HomeRoundedIcon },
-  { text: 'Inbox', to: '/inbox', icon: InboxRoundedIcon, count: counts.inbox },
-  { text: 'Next actions', to: '/next', icon: BoltRoundedIcon, count: counts.nextAction },
-  { text: 'Projects', to: '/projects', icon: FolderRoundedIcon, count: counts.projects },
-  { text: 'Schedule', to: '/calendar', icon: EventRoundedIcon, count: scheduledItems.length },
-  { text: 'Completed', to: '/done', icon: TaskAltRoundedIcon, count: counts.done },
-] as const
+import { useSelectors } from '../../data/store'
 
 const secondaryListItems = [{ text: 'Search', to: '/search', icon: SearchRoundedIcon }] as const
 
 /** Sidebar navigation with item counts. */
 export const MenuContent = () => {
+  const { counts, scheduledItems } = useSelectors()
+  const mainListItems = [
+    { text: 'Overview', to: '/', icon: HomeRoundedIcon },
+    { text: 'Inbox', to: '/inbox', icon: InboxRoundedIcon, count: counts.inbox },
+    { text: 'Next actions', to: '/next', icon: BoltRoundedIcon, count: counts.nextAction },
+    { text: 'Projects', to: '/projects', icon: FolderRoundedIcon, count: counts.projects },
+    { text: 'Schedule', to: '/calendar', icon: EventRoundedIcon, count: scheduledItems.length },
+    { text: 'Completed', to: '/done', icon: TaskAltRoundedIcon, count: counts.done },
+  ] as const
+
   const pathname = useRouterState({ select: (state) => state.location.pathname })
   const isActive = (to: string) => (to === '/' ? pathname === '/' : pathname.startsWith(to))
 
