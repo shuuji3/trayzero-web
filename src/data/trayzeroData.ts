@@ -1,4 +1,4 @@
-import rawData, { dataFileName } from 'virtual:trayzero-data'
+import rawData, { dataFileName, hasExport } from 'virtual:trayzero-data'
 import type { TrayzeroData } from './types'
 
 const requiredCollections = [
@@ -29,4 +29,4 @@ export const data: TrayzeroData = (() => {
   return rawData as unknown as TrayzeroData
 })()
 
-export { dataFileName }
+export { dataFileName, hasExport }
