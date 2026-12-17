@@ -1,0 +1,19 @@
+{
+  "name": "trayzero-web",
+  "short_name": "trayzero-web",
+  "description": "Browse the exported trayzero backup data",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fafafa",
+  "theme_color": "#0f7bf2",
+  "lang": "en",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

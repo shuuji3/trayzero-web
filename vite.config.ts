@@ -110,17 +110,11 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
-      manifest: {
-        name: 'Trayzero data',
-        short_name: 'Trayzero',
-        description: 'Browse the exported trayzero backup data',
-        theme_color: '#0f7bf2',
-        background_color: '#fafafa',
-        display: 'standalone',
-        start_url: '/',
-        scope: '/',
-        icons: [{ src: '/app-icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
+      devOptions: {
+        enabled: true,
       },
+      // the manifest is a real static file in public/ so any server returns json
+      manifest: false,
       workbox: {
         navigateFallback: '/index.html',
         globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}'],
