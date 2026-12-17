@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs'
 import { join } from 'node:path'
 import { tanstackRouter } from '@tanstack/router-plugin/vite'
 import react from '@vitejs/plugin-react'
+import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig, lazyPlugins } from 'vite-plus'
 import type { Plugin } from 'vite-plus'
 
@@ -106,6 +107,25 @@ export default defineConfig({
     trayzeroData(),
     tanstackRouter({ target: 'react', autoCodeSplitting: true }),
     react(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      injectRegister: 'auto',
+      manifest: {
+        name: 'Trayzero data',
+        short_name: 'Trayzero',
+        description: 'Browse the exported trayzero backup data',
+        theme_color: '#0f7bf2',
+        background_color: '#fafafa',
+        display: 'standalone',
+        start_url: '/',
+        scope: '/',
+        icons: [{ src: '/app-icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
+      },
+      workbox: {
+        navigateFallback: '/index.html',
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}'],
+      },
+    }),
   ]),
   // the site is served through the cloudflare tunnel at this hostname
   server: {
