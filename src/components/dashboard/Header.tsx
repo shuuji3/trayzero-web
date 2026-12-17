@@ -1,4 +1,5 @@
 import Stack from '@mui/material/Stack'
+import { DataUploadButton } from '../DataUploadButton'
 import { ColorModeIconDropdown } from './ColorModeIconDropdown'
 import { SearchField } from '../SearchField'
 
@@ -17,6 +18,7 @@ export const Header = () => (
     }}
   >
     <SearchField />
+    <DataUploadButton />
     <ColorModeIconDropdown />
   </Stack>
 )

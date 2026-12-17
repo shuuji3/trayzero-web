@@ -3,6 +3,7 @@ import { ThemeProvider } from '@mui/material/styles'
 import { RouterProvider, createRouter } from '@tanstack/react-router'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { DataDropZone } from './components/DataDropZone'
 import { DataProvider } from './data/DataProvider'
 import { routeTree } from './routeTree.gen'
 import { theme } from './theme'
@@ -23,7 +24,9 @@ createRoot(rootElement).render(
     <ThemeProvider theme={theme}>
       <CssBaseline enableColorScheme />
       <DataProvider>
-        <RouterProvider router={router} />
+        <DataDropZone>
+          <RouterProvider router={router} />
+        </DataDropZone>
       </DataProvider>
     </ThemeProvider>
   </StrictMode>,

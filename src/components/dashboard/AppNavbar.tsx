@@ -7,6 +7,7 @@ import Tooltip from '@mui/material/Tooltip'
 import Typography from '@mui/material/Typography'
 import { styled } from '@mui/material/styles'
 import { useNavigate } from '@tanstack/react-router'
+import { DataUploadIconButton } from '../DataUploadButton'
 import { ColorModeIconDropdown } from './ColorModeIconDropdown'
 import { Logo } from './Logo'
 
@@ -53,6 +54,7 @@ export const AppNavbar = () => {
             <SearchRoundedIcon fontSize="small" />
           </IconButton>
         </Tooltip>
+        <DataUploadIconButton />
         <ColorModeIconDropdown />
       </Toolbar>
     </AppBar>
