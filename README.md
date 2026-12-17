@@ -19,7 +19,16 @@ The `trayzeroData` plugin in `vite.config.ts` exposes `virtual:trayzero-data`:
 - embeds that json into the bundle at dev-server start and at build time,
 - watches `data/` during development and reloads the page when a newer export lands.
 
-Nothing is copied or written to `data/`, and the app never edits item, project, or context records. The export that is loaded is shown on the overview and in the sidebar footer.
+Nothing is copied or written to `data/`, and the app never edits item, project, or context records. The export that is loaded is shown on the overview and in the sidebar footer. An export loaded in the browser takes precedence over the bundled one.
+
+## Loading another export
+
+A json export can also be loaded in the browser:
+
+- **Load JSON** in the desktop header, or the upload icon in the mobile app bar, opens a file picker.
+- Dropping a `.json` file anywhere on the page loads it.
+
+The file must be a Trayzero export with the same shape as the files in `data/` and no larger than 20 MB. It is kept in `localStorage`, so it survives reloads until **Use bundled export** is pressed in the overview data source card. Invalid files show an error and leave the current data in place. Loading an export never writes to `data/` or to Trayzero.
 
 ## Routes
 
