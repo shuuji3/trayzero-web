@@ -8,6 +8,7 @@ import { counts } from '../../data/selectors'
 import { formatDateTime } from '../../data/format'
 import { data, hasExport } from '../../data/trayzeroData'
 import { Logo } from './Logo'
+import { RepoLink } from './RepoLink'
 import { MenuContent } from './MenuContent'
 
 const drawerWidth = 240
@@ -51,7 +52,7 @@ export const SideMenu = () => (
     <Box sx={{ flexGrow: 1, overflow: 'auto' }}>
       <MenuContent />
     </Box>
-    <Stack spacing={0.25} sx={{ p: 2, borderTop: '1px solid', borderColor: 'divider' }}>
+    <Stack spacing={0.25} sx={{ px: 2, pt: 2 }}>
       {hasExport ? (
         <>
           <Typography variant="caption" color="text.secondary">
@@ -67,5 +68,8 @@ export const SideMenu = () => (
         </Typography>
       )}
     </Stack>
+    <Box sx={{ px: 2, pt: 1, pb: 2 }}>
+      <RepoLink />
+    </Box>
   </Drawer>
 )
