@@ -2,6 +2,15 @@
 
 Read-only web viewer for the newest Trayzero data export. Built with React, TypeScript, Vite+, TanStack Router, and Material UI.
 
+## Usage
+
+```sh
+pnpm install
+pnpm dev
+```
+
+Put one or more Trayzero backup JSON files in `data/`, then open the dev server URL. The newest export is loaded automatically.
+
 ## Data
 
 The `trayzeroData` plugin in `vite.config.ts` exposes `virtual:trayzero-data`:
