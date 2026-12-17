@@ -40,7 +40,7 @@ export const SideMenu = () => (
       <Logo />
       <Box sx={{ minWidth: 0 }}>
         <Typography variant="subtitle1" sx={{ fontWeight: 600, lineHeight: 1.2 }}>
-          Trayzero data
+          trayzero-web
         </Typography>
         <Typography variant="caption" color="text.secondary">
           newest export

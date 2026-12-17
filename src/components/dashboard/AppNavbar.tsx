@@ -41,7 +41,7 @@ export const AppNavbar = () => {
         <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mr: 'auto' }}>
           <Logo />
           <Typography variant="h6" component="p" sx={{ color: 'text.primary' }}>
-            Trayzero data
+            trayzero-web
           </Typography>
         </Stack>
         <Tooltip title="Search">
