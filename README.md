@@ -1,6 +1,12 @@
 # trayzero-web
 
-Read-only web viewer for the newest Trayzero data export. Built with React, TypeScript, Vite+, TanStack Router, and Material UI.
+Read-only web viewer for the newest Trayzero backup JSON data. Created just for an experiment. Built with React, TypeScript, Vite+, TanStack Router, and Material UI.
+
+## Screenshots
+
+<img width="1897" height="848" alt="screenshot of overview page" src="https://github.com/user-attachments/assets/99415e91-c908-42ee-aca4-ee3c8cab2126" />
+<img width="1480" height="488" alt="screenshot of projects page" src="https://github.com/user-attachments/assets/cab4edce-5dd2-4135-966b-f94151de332d" />
+<img width="1891" height="579" alt="screenshot of schedule page" src="https://github.com/user-attachments/assets/0550af0c-aba2-4cd9-8155-075659f76fba" />
 
 ## Usage
 
